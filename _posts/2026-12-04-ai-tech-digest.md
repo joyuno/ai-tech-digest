@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Claude-BugHunter — 버그 헌팅과 레드팀용 Claude Code 스킬"
+title: "Claude-BugHunter — 취약점 탐색과 red-team을 위한 보안 스킬셋"
 date: 2026-12-04
 categories: [AI, Tech]
 tags: [AI, LLM, 트렌드, 기술블로그]
@@ -26,19 +26,23 @@ daily_keywords: ["Jailbreak", "AI Coding"]
 
 
 <div class="digest-thumb">
-  <img src="https://arxiv.org/html/2612.04362v1/gallery.png" alt="EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments" loading="lazy" referrerpolicy="no-referrer">
+  <img src="https://arxiv.org/html/2612.00725v1/escape3dbench_overview_gapless.png" alt="PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act" loading="lazy" referrerpolicy="no-referrer">
 </div>
 
 
-<h3><a href="https://arxiv.org/abs/2612.04362" target="_blank">EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</a></h3>
+<h3><a href="https://arxiv.org/abs/2612.00725" target="_blank">PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act</a></h3>
 
 
 <div class="categories">
-<span class="category-tag"><i data-lucide="code-2"></i> 개발 도구</span> 
+<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> <span class="category-tag"><i data-lucide="bot"></i> 에이전트</span> <span class="category-tag"><i data-lucide="code-2"></i> 개발 도구</span> 
 </div>
 
 
 
+
+  
+
+  
 
   
 
@@ -48,12 +52,12 @@ daily_keywords: ["Jailbreak", "AI Coding"]
 </div>
 
 
-기존의 물리적 AI 벤치마크는 소수의 로봇 플랫폼에 편중되어 미지의 환경과 다양한 기기 형태를 평가하는 데 한계가 있었습니다. EmbodiVerse는 현실 기반 시뮬레이션을 통해 143종의 다양한 신체 형태와 1,000가지 과제를 포괄하는 최초의 대규모 개방형 벤치마크입니다. 이를 통해 이상적인 환경을 넘어 예상치 못한 복잡한 상황에서도 작동할 수 있는 범용 물리 지능을 효과적으로 측정합니다.
+멀티모달 대형 언어 모델이 현실 환경과 상호작용하는 에이전트로 진화함에 따라 능동적 탐색과 복합 추론 능력을 정확히 평가할 필요성이 커졌습니다. 연구진은 에이전트가 단서를 탐색하고 다단계 의존성을 해결하는 과정을 체계적으로 진단할 수 있는 3D 방탈출 벤치마크인 PuzzleMixEscape를 제안합니다. 이를 통해 모델이 증거 수집, 논리적 추론, 행동 실행 중 어느 단계에서 취약한지 명확히 파악할 수 있습니다.
 
 <div class="item-meta">
 
 
-<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 172</span> 
+<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 87</span> 
 
 
 </div>
@@ -65,34 +69,110 @@ daily_keywords: ["Jailbreak", "AI Coding"]
 
 
 <div class="digest-thumb">
-  <img src="https://arxiv.org/html/2612.03900v1/fig/labeled_meme.png" alt="DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models" loading="lazy" referrerpolicy="no-referrer">
+  <img src="https://arxiv.org/html/2612.05086v1/overview_v3.png" alt="Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky" loading="lazy" referrerpolicy="no-referrer">
 </div>
 
 
-<h3><a href="https://arxiv.org/abs/2612.03900" target="_blank">DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</a></h3>
+<h3><a href="https://arxiv.org/abs/2612.05086" target="_blank">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</a></h3>
 
 
 <div class="categories">
-<span class="category-tag"><i data-lucide="wrench"></i> 학습/최적화</span> 
+<span class="category-tag"><i data-lucide="bot"></i> 에이전트</span> <span class="category-tag"><i data-lucide="code-2"></i> 개발 도구</span> 
 </div>
 
 
 
+
+  
+
+  
+
+
+
+실제 도시 공간에서 발생하는 사건을 현실감 있게 시뮬레이션하려면 상황의 맥락에 맞춰 최적의 관측 고도와 시점을 결정해야 합니다. Seoul World Model 2는 사용자의 수동 입력에 의존하던 기존 방식에서 벗어나 지상부터 상공까지 적절한 시점을 스스로 선택하는 에이전틱 시뮬레이션을 구현했습니다. 이를 통해 서울 도심에서 벌어지는 다양한 가상 시나리오를 입체적이고 정교한 비디오로 재현해 냅니다.
+
+<div class="item-meta">
+
+
+<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 71</span> 
+
+
+</div>
+
+</div>
+
+
+<div class="digest-item has-thumb" markdown="1">
+
+
+<div class="digest-thumb">
+  <img src="https://arxiv.org/html/2612.06322v1/cases.png" alt="Agentic Geometric Perception" loading="lazy" referrerpolicy="no-referrer">
+</div>
+
+
+<h3><a href="https://arxiv.org/abs/2612.06322" target="_blank">Agentic Geometric Perception</a></h3>
+
+
+<div class="categories">
+<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> <span class="category-tag"><i data-lucide="bot"></i> 에이전트</span> 
+</div>
+
+
+
+
+  
+
+  
+
+
+
+시각 데이터에서 3차원 구조와 움직임을 복원하는 기하학적 인지 작업은 정형화된 절차보다 상황에 맞춘 유연한 대응이 중요합니다. 본 연구는 AI 에이전트가 다양한 도구를 자율적으로 조합하고 중간 결과를 점검하며 추론 전략을 변경하는 새로운 에이전틱 패러다임을 제시합니다. 이를 통해 복잡한 야외 환경에서 수집된 영상에서도 적응력이 뛰어난 고정밀 3차원 복원이 가능해집니다.
+
+<div class="item-meta">
+
+
+<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 48</span> 
+
+
+</div>
+
+</div>
+
+
+<div class="digest-item has-thumb" markdown="1">
+
+
+<div class="digest-thumb">
+  <img src="https://arxiv.org/html/2612.05163v1/method_overview.png" alt="From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training" loading="lazy" referrerpolicy="no-referrer">
+</div>
+
+
+<h3><a href="https://arxiv.org/abs/2612.05163" target="_blank">From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training</a></h3>
+
+
+<div class="categories">
+<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> <span class="category-tag"><i data-lucide="bot"></i> 에이전트</span> 
+</div>
+
+
+
+
+  
 
   
 
 
 <div class="sub-tags">
-<span class="sub-tag">#Distillation</span> 
+<span class="sub-tag">#VLM</span> 
 </div>
 
 
-소수 스텝 생성 모델에 강화학습을 직접 적용하면 비용을 크게 줄일 수 있지만, 기존 기법은 사전 학습된 교사 모델이나 복잡한 손실 함수에 크게 의존했습니다. DiffusionPOND는 롤아웃 데이터의 분포 일치 원리만을 활용하여 이러한 의존성을 제거한 온라인 강화학습 프레임워크입니다. 그 결과 복잡한 보상 설계 없이도 높은 확장성과 효율성을 바탕으로 소수 스텝 확산 모델의 성능을 안정적으로 향상시킵니다.
+임바디드 에이전트가 변화하는 환경에서 안정적으로 임무를 완수하려면 시각적 증거를 능동적으로 확보하고 적절한 도구를 호출할 수 있어야 합니다. 연구진은 시각적 추론과 환경 상호작용을 코드 기반으로 통합 학습시키는 비전 언어 모델 EviPilot을 제안했습니다. 모델은 지속적인 파이썬 작업 공간을 통해 도구를 조합하고 실행 피드백에 즉각 대응하며 신뢰도 높은 행동 제어를 수행합니다.
 
 <div class="item-meta">
 
 
-<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 61</span> 
+<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 35</span> 
 
 
 </div>
@@ -104,98 +184,36 @@ daily_keywords: ["Jailbreak", "AI Coding"]
 
 
 <div class="digest-thumb">
-  <img src="https://arxiv.org/html/2612.04349v1/motivation_example_fig.png" alt="Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding" loading="lazy" referrerpolicy="no-referrer">
+  <img src="https://arxiv.org/html/2612.05524v1/pipeline.png" alt="AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression" loading="lazy" referrerpolicy="no-referrer">
 </div>
 
 
-<h3><a href="https://arxiv.org/abs/2612.04349" target="_blank">Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding</a></h3>
+<h3><a href="https://arxiv.org/abs/2612.05524" target="_blank">AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</a></h3>
 
 
 <div class="categories">
-<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> 
+<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> <span class="category-tag"><i data-lucide="wrench"></i> 학습/최적화</span> 
 </div>
 
 
 
 
   
-
-
-
-시간에 따른 3차원 공간 변화를 이해하는 4D 추론은 멀티모달 대형 언어 모델에게 여전히 까다로운 과제입니다. 연구진은 절대 좌표계 기반의 궤적 정보보다 질문의 맥락에 맞춘 상대적 관점의 궤적을 제공할 때 모델의 4D 질의응답 능력이 크게 개선됨을 발견했습니다. 이러한 관점 정렬 방식을 통해 모델은 질문이 의도하는 최적의 시점에서 물체의 움직임을 정확하게 포착하고 추론할 수 있습니다.
-
-<div class="item-meta">
-
-
-<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 59</span> 
-
-
-</div>
-
-</div>
-
-
-<div class="digest-item has-thumb" markdown="1">
-
-
-<div class="digest-thumb">
-  <img src="https://arxiv.org/html/2612.01618v1/x1.png" alt="WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation" loading="lazy" referrerpolicy="no-referrer">
-</div>
-
-
-<h3><a href="https://arxiv.org/abs/2612.01618" target="_blank">WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation</a></h3>
-
-
-<div class="categories">
-<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> 
-</div>
-
-
-
 
   
 
 
 <div class="sub-tags">
-<span class="sub-tag">#Transformer</span> 
+<span class="sub-tag">#Diffusion</span> <span class="sub-tag">#Distillation</span> 
 </div>
 
 
-WeGen2는 텍스트와 이미지, 그리고 다양한 맥락 정보를 통합적으로 다루는 멀티모달 창작용 파운데이션 모델입니다. 이해와 생성을 픽셀 공간에서 동시에 처리하는 비대칭 트랜스포머 구조를 도입하여 실용적이고 간결한 학습 방식을 구현했습니다. 이를 통해 복잡한 실무 창작 환경에서도 높은 완성도와 정밀한 맥락 반영 성능을 안정적으로 발휘합니다.
+적은 연산 단계로 비디오를 생성하는 확산 모델 증류 기술은 교사 모델의 역동성과 다양성을 온전히 보존하지 못하는 한계가 있었습니다. AnyFlow 2.0은 궤적과 분포에 대한 감독을 효과적으로 결합하여 생성 다양성 저하 문제를 해결한 단일 단계 확산 증류 프레임워크입니다. 이 방식을 통해 대규모 비디오 확산 모델에서도 빠르고 풍부한 표현력을 유지한 고품질 영상 생성이 가능해졌습니다.
 
 <div class="item-meta">
 
 
-<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 47</span> 
-
-
-</div>
-
-</div>
-
-
-<div class="digest-item has-thumb" markdown="1">
-
-
-<div class="digest-thumb">
-  <img src="https://arxiv.org/html/2612.04359v1/motivation.png" alt="WAMderer: Spatially Grounded World-Action Model for Coherent Traversals" loading="lazy" referrerpolicy="no-referrer">
-</div>
-
-
-<h3><a href="https://arxiv.org/abs/2612.04359" target="_blank">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</a></h3>
-
-
-
-
-
-
-
-희소한 1인칭 시점 정보와 목표 이미지만으로 이동 경로와 장면을 동시에 생성하면 카메라 궤적과 영상 속 시점 변화 사이에 불일치가 생기기 쉽습니다. WAMderer는 이미지 정렬 카메라 레이 토큰과 시공간 위치 인코딩을 적용해 카메라 움직임과 시각적 관측을 정밀하게 결합한 공간 기반 월드-액션 생성 프레임워크입니다. 이를 통해 3차원 공간 구조를 견고하게 파악하여 시각적으로 왜곡 없이 매끄럽고 일관된 주행 장면을 생성합니다.
-
-<div class="item-meta">
-
-
-<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 40</span> 
+<span class="meta-pill meta-hf"><i data-lucide="thumbs-up"></i> 33</span> 
 
 
 </div>
@@ -214,11 +232,11 @@ WeGen2는 텍스트와 이미지, 그리고 다양한 맥락 정보를 통합적
 
 
 
-<h3><a href="https://huggingface.co/papers/2612.04362" target="_blank">EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</a></h3>
+<h3><a href="https://huggingface.co/papers/2612.06322" target="_blank">Agentic Geometric Perception</a></h3>
 
 
 <div class="categories">
-<span class="category-tag"><i data-lucide="code-2"></i> 개발 도구</span> 
+<span class="category-tag"><i data-lucide="brain"></i> 모델/아키텍처</span> <span class="category-tag"><i data-lucide="bot"></i> 에이전트</span> 
 </div>
 
 
@@ -226,20 +244,18 @@ WeGen2는 텍스트와 이미지, 그리고 다양한 맥락 정보를 통합적
 
   
 
-
-<div class="sub-tags">
-<span class="sub-tag">#Eval</span> 
-</div>
+  
 
 
-기존 물리 AI 벤치마크는 소수의 로봇 플랫폼에 집중되어 있어 다양한 환경과 형태에 대한 범용성을 평가하기 어려웠습니다. EmbodiVerse는 현실 기반 파이프라인을 구축하여 143종의 다양한 로봇 형태와 1,000개의 태스크를 아우르는 대규모 오픈월드 벤치마크입니다. 이를 통해 이상적인 환경을 넘어 예상치 못한 조건에서도 로봇의 범용 물리 지능을 객관적으로 측정할 수 있습니다.
+
+이 연구는 시각 데이터로부터 3차원 구조와 움직임을 복원하는 기하학적 인지 작업에 에이전트 기반 접근법을 도입합니다. 기존의 고정된 연산 방식에서 벗어나 AI 에이전트가 다양한 도구를 능동적으로 조합하고 중간 결과를 점검하며 적응형 전략을 펼치도록 설계되었습니다. 이를 통해 복잡한 실제 환경에서 촬영된 영상도 상황에 맞추어 유연하고 정밀하게 3차원 정보를 분석할 수 있습니다.
 
 <div class="item-meta">
 
 
 
 
-<span class="meta-pill meta-author"><i data-lucide="user"></i> Chengyang Li, Bai Xu, Chi Su</span>
+<span class="meta-pill meta-author"><i data-lucide="user"></i> Seokju Cho, Chan Hee Song, Abhishek Badki</span>
 </div>
 
 </div>
@@ -249,22 +265,30 @@ WeGen2는 텍스트와 이미지, 그리고 다양한 맥락 정보를 통합적
 
 
 
-<h3><a href="https://huggingface.co/papers/2612.04359" target="_blank">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</a></h3>
+<h3><a href="https://huggingface.co/papers/2612.06312" target="_blank">Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours</a></h3>
+
+
+<div class="categories">
+<span class="category-tag"><i data-lucide="wrench"></i> 학습/최적화</span> <span class="category-tag"><i data-lucide="search"></i> 추론/검색</span> 
+</div>
 
 
 
 
+  
+
+  
 
 
 
-1인칭 시점의 제한된 관측과 목표 이미지를 기반으로 이동 경로와 장면을 동시에 생성할 때는 카메라 궤적과 시점 변화의 불일치가 발생하기 쉽습니다. WAMderer는 카메라 광선 토큰과 시공간 위치 인코딩을 활용해 카메라 움직임과 시각적 관측을 정밀하게 통합한 공간 기반 월드-액션 모델입니다. 이를 통해 3D 공간 구조를 정확히 파악하며 일관성 있고 매끄러운 시점 탐색 영상을 구현합니다.
+상호작용 환경을 시뮬레이션하는 비디오 확산 월드 모델은 강력하지만, 막대한 학습 비용 탓에 오픈소스 생태계에서의 연구가 제한적이었습니다. 본 논문에서는 50 GPU 시간 미만의 매우 적은 자원으로 마인크래프트 월드 모델을 바닥부터 학습할 수 있는 효율적인 훈련 기법 WDDQ를 제안합니다. 이를 통해 연구자들은 고가의 연산 자원 없이도 뛰어난 성능의 비디오 기반 월드 모델을 직접 구축할 수 있게 되었습니다.
 
 <div class="item-meta">
 
 
 
 
-<span class="meta-pill meta-author"><i data-lucide="user"></i> Siyoon Jin, Dahyun Chung, Deokhwa Kim</span>
+<span class="meta-pill meta-author"><i data-lucide="user"></i> Jerry Xiong, Ying Shen, Ismini Lourentzou</span>
 </div>
 
 </div>
@@ -274,32 +298,54 @@ WeGen2는 텍스트와 이미지, 그리고 다양한 맥락 정보를 통합적
 
 
 
-<h3><a href="https://huggingface.co/papers/2612.04354" target="_blank">Rover: Interaction-Preserving Video Reshooting</a></h3>
-
-
-<div class="categories">
-<span class="category-tag"><i data-lucide="search"></i> 추론/검색</span> 
-</div>
+<h3><a href="https://huggingface.co/papers/2612.06310" target="_blank">Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing</a></h3>
 
 
 
 
-  
 
 
-<div class="sub-tags">
-<span class="sub-tag">#RAG</span> 
-</div>
 
-
-객체 간 상호작용이 포함된 비디오를 새로운 시점으로 재촬영하려면 접촉 상태와 움직임을 자연스럽게 유지하는 기술이 필요합니다. Rover는 사전 학습된 비디오 생성 모델에서 물리적 상호작용 사전 지식을 효과적으로 추출해 시점 변화에도 일관성을 보존하는 재촬영 프레임워크입니다. 이를 바탕으로 다양한 카메라 궤적 아래에서도 왜곡 없이 사실적인 상호작용 비디오를 생성해냅니다.
+기존 비디오 편집 모델은 이미 존재하는 원본 영상을 분석하는 데에도 불필요하게 큰 연산량을 소모하는 비효율성이 있었습니다. 연구진은 새로 합성할 목표 영상과 이미 주어진 원본 영상 사이에 연산 비대칭성이 존재한다는 점에 주목하여 이를 분리 처리하는 방식을 고안했습니다. 그 결과 편집 품질의 저하 없이 불필요한 계산을 줄여 비디오 편집 속도와 효율성을 대폭 끌어올렸습니다.
 
 <div class="item-meta">
 
 
 
 
-<span class="meta-pill meta-author"><i data-lucide="user"></i> Chaoyue Song, Tianshi Cao, Kangxue Yin</span>
+<span class="meta-pill meta-author"><i data-lucide="user"></i> Hao Phung, Matan Levy, Kfir Aberman</span>
+</div>
+
+</div>
+
+
+
+---
+
+
+## <i data-lucide="credit-card"></i> 토스 기술블로그
+
+
+<div class="digest-item" markdown="1">
+
+
+
+<h3><a href="https://toss.tech/article/terms" target="_blank">그냥 넘기던 약관, 제대로 이해하게 만들 수 있을까?</a></h3>
+
+
+
+
+
+
+
+토스는 사용자가 무심코 지나치기 쉬운 약관을 명확히 이해할 수 있도록 사용자 경험을 개선했습니다. 확인 과정에서 클릭 횟수는 두 배로 늘어났지만, 최종 전환율은 오히려 4.6%p 상승하는 유의미한 성과를 거두었습니다. 이를 통해 사용자에게 정확한 정보를 알기 쉽게 제공하는 것이 서비스 신뢰도와 지표 개선에 모두 기여함을 보여주었습니다.
+
+<div class="item-meta">
+
+
+
+
+<span class="meta-pill meta-author"><i data-lucide="user"></i> 토스</span>
 </div>
 
 </div>
@@ -342,13 +388,13 @@ WeGen2는 텍스트와 이미지, 그리고 다양한 맥락 정보를 통합적
 </div>
 
 
-Claude Code를 활용해 보안 취약점을 탐지하고 모의 해킹을 수행할 수 있도록 돕는 레드팀 전용 도구 모음입니다. 24개 핵심 취약점 분류와 681개의 실제 공개 보고서 패턴, 85개의 실무 스킬을 기반으로 기업의 계정 및 인프라 보안을 정밀하게 점검할 수 있습니다.
+보안 점검과 레드팀 작업을 지원하기 위해 제작된 Claude Code 전용 스킬 번들입니다. 85개의 전문 스킬과 680개 이상의 공개 취약점 패턴을 바탕으로 인프라와 계정 공격 경로를 체계적으로 분석합니다. 보안 전문가가 복잡한 취약점 진단 과정을 AI와 함께 효율적으로 수행할 수 있도록 돕습니다.
 
 <div class="item-meta">
 
 
 
-<span class="meta-pill meta-stars"><i data-lucide="star"></i> 1418 today</span> 
+<span class="meta-pill meta-stars"><i data-lucide="star"></i> 1422 today</span> 
 
 </div>
 
@@ -377,13 +423,13 @@ Claude Code를 활용해 보안 취약점을 탐지하고 모의 해킹을 수�
 
 
 
-단 2시간 만에 밑바닥부터 64M 크기의 경량 LLM을 직접 학습시킬 수 있도록 돕는 실습 중심의 오픈소스 프로젝트입니다. 대규모 언어 모델의 전체 훈련 과정을 가볍고 빠르게 경험하며 LLM의 기본 구조와 작동 원리를 쉽게 익힐 수 있습니다.
+단 2시간 만에 바닥부터 64M 규모의 경량 언어 모델을 직접 학습시킬 수 있는 프로젝트입니다. 거대 모델에 비해 매우 적은 리소스로도 LLM의 전체 학습 파이프라인과 내부 동작 원리를 실습할 수 있습니다. 언어 모델 개발의 기초를 빠르고 탄탄하게 다지고자 하는 엔지니어에게 유용합니다.
 
 <div class="item-meta">
 
 
 
-<span class="meta-pill meta-stars"><i data-lucide="star"></i> 512 today</span> 
+<span class="meta-pill meta-stars"><i data-lucide="star"></i> 513 today</span> 
 
 </div>
 
@@ -412,13 +458,13 @@ Claude Code를 활용해 보안 취약점을 탐지하고 모의 해킹을 수�
 
 
 
-딥러닝 모델의 추론 성능을 최적화하고 다양한 하드웨어 환경에 손쉽게 배포할 수 있도록 지원하는 오픈소스 툴킷입니다. 비전 및 언어 모델을 포함한 다채로운 AI 아키텍처를 최적화하여 엣지 기기부터 클라우드까지 빠르고 효율적인 연산을 가능하게 만듭니다.
+다양한 하드웨어 환경에서 딥러닝 모델의 추론 성능을 극대화하고 배포를 간소화해 주는 오픈소스 툴킷입니다. 인텔 아키텍처를 비롯한 여러 플랫폼에 맞춰 AI 모델을 경량화하고 실행 속도를 가속합니다. 이를 통해 개발자는 고성능 AI 서비스를 효율적이고 안정적으로 상용화할 수 있습니다.
 
 <div class="item-meta">
 
 
 
-<span class="meta-pill meta-stars"><i data-lucide="star"></i> 128 today</span> 
+<span class="meta-pill meta-stars"><i data-lucide="star"></i> 126 today</span> 
 
 </div>
 
@@ -453,13 +499,13 @@ Claude Code를 활용해 보안 취약점을 탐지하고 모의 해킹을 수�
 </div>
 
 
-Claude Code나 Cursor 같은 주요 AI 코딩 어시스턴트에서 활용할 수 있는 54종의 정교한 다이어그램 디자인 템플릿을 제공합니다. 외부 의존성 없는 독립형 HTML과 SVG 기반으로 제작되어 깔끔하고 가독성 높은 시스템 구조도를 손쉽게 생성할 수 있습니다.
+Claude Code, Cursor 등 최신 AI 코딩 도구에서 손쉽게 생성하고 활용할 수 있는 다이어그램 디자인 컬렉션입니다. 54종의 다양한 다이어그램 템플릿을 외부 의존성 없는 순수 HTML과 SVG 형태로 깔끔하게 제공합니다. 불필요한 서식 없이 가독성 높고 세련된 아키텍처 구조도를 빠르게 시각화할 수 있습니다.
 
 <div class="item-meta">
 
 
 
-<span class="meta-pill meta-stars"><i data-lucide="star"></i> 761 today</span> 
+<span class="meta-pill meta-stars"><i data-lucide="star"></i> 759 today</span> 
 
 </div>
 
@@ -488,13 +534,13 @@ Claude Code나 Cursor 같은 주요 AI 코딩 어시스턴트에서 활용할 �
 
 
 
-레딧, X, 유튜브, 틱톡 등 15개 이상의 주요 소셜 플랫폼을 포괄적으로 탐색할 수 있는 AI 에이전트 전용 검색 스킬입니다. 특정 주제에 대해 최근 30일 동안 커뮤니티에서 생성된 다양한 대화와 최신 트렌드를 자동으로 수집하고 분석해 줍니다.
+레딧, X, 유튜브 등 15개 이상의 주요 플랫폼을 탐색하여 최신 동향을 조사하는 AI 에이전트 검색 스킬입니다. 관심 있는 주제에 대해 대중의 실시간 반응과 트렌드를 자율적으로 수집하고 분석해 줍니다. 방대한 소셜 미디어 데이터를 신속하게 취합하여 유의미한 시장 인사이트를 도출하는 데 탁월합니다.
 
 <div class="item-meta">
 
 
 
-<span class="meta-pill meta-stars"><i data-lucide="star"></i> 687 today</span> 
+<span class="meta-pill meta-stars"><i data-lucide="star"></i> 689 today</span> 
 
 </div>
 
@@ -509,5 +555,5 @@ Claude Code나 Cursor 같은 주요 AI 코딩 어시스턴트에서 활용할 �
 ## <i data-lucide="bar-chart-3"></i> 오늘의 키워드
 
 <div class="keywords">
-<code>Benchmark</code> <code>Distillation</code> <code>LLM</code> <code>Multimodal</code> <code>RAG</code> <code>Claude</code> <code>Red-team</code> <code>Claude Code</code> <code>Inference</code> <code>Cursor</code> 
+<code>LLM</code> <code>Agent</code> <code>Benchmark</code> <code>Prompt</code> <code>Reasoning</code> <code>AI Agent</code> <code>Vision</code> <code>Distillation</code> <code>Fine-tuning</code> <code>Inference</code> 
 </div>
