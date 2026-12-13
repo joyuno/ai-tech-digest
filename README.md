@@ -37,11 +37,20 @@ TWITTER_BEARER_TOKEN    # Twitter API Bearer Token (선택)
 
 ### 로컬 실행
 ```bash
-python src/main.py
+python src/main.py                 # 발행 날짜는 스크립트가 결정
+python src/main.py --date 2026-12-02   # 발행 날짜 고정 (YYYY-MM-DD)
+python src/main.py --force         # 같은 날짜 글이 이미 있어도 재발행
 ```
 
 ### GitHub Actions
-매일 오전 9시(KST) 자동 실행
+매일 오전 8시(KST) 예약 실행 — GitHub 예약 실행은 수 분~수십 시간 늦게 시작될 수 있음
+
+- 발행 날짜는 실행 시각이 아니라 **예정된 슬롯(KST 08:00)의 날짜**로 정해집니다
+  (`src/utils/publish_date.py`). 지연 실행돼도 원래 날짜 글(들)에 들어갑니다.
+- 같은 날짜 글이 발행 브랜치 `_posts`에 이미 있으면 **건너뜁니다**(덮어쓰지 않음).
+  재발행은 수동 실행(workflow_dispatch)의 `date`/`force` 입력 또는 `--force`.
+- 생성·발행 실패나 수집 0건은 워크플로 실패로 끝나고 이슈로 알림됩니다.
+- 과거 누락분은 수동 실행에서 `date`를 지정해 채울 수 있습니다(예: `2026-12-02`).
 
 ## 프로젝트 구조
 
