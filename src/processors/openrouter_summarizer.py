@@ -109,10 +109,16 @@ class OpenRouterSummarizer:
         self,
         classified_data: Dict[str, List[Dict]],
         seen_titles: Optional[set] = None,
+        date: Optional[str] = None,
     ) -> Dict[str, Any]:
+        """date 는 발행 날짜(YYYY-MM-DD). 주지 않으면 지금 KST 날짜.
+
+        예약 실행이 지연될 수 있으므로 workflow 에서 예정일을 계산해 넘긴다
+        (utils/publish_date.py).
+        """
         if not self.api_key:
             print("⚠️ OPENROUTER_API_KEY 미설정 — fallback (원문 유지)")
-            return self._fallback(classified_data)
+            return self._fallback(classified_data, date=date)
 
         summarized_data = self._summarize_per_source(classified_data)
         sources = self._format_sources(summarized_data)
@@ -130,7 +136,7 @@ class OpenRouterSummarizer:
         headline = self._generate_headline(sources, representative)
 
         return {
-            "date": datetime.now().strftime("%Y-%m-%d"),
+            "date": date or datetime.now().strftime("%Y-%m-%d"),
             "headline": headline,
             "representative": representative,
             "sources": sources,
@@ -416,9 +422,9 @@ JSON 객체만 출력:"""
                 })
         return sources
 
-    def _fallback(self, data: Dict) -> Dict[str, Any]:
+    def _fallback(self, data: Dict, date: Optional[str] = None) -> Dict[str, Any]:
         return {
-            "date": datetime.now().strftime("%Y-%m-%d"),
+            "date": date or datetime.now().strftime("%Y-%m-%d"),
             "sources": self._format_sources(data),
             "raw_data": data,
         }

@@ -9,6 +9,7 @@ import os
 import sys
 import json
 import yaml
+import argparse
 from datetime import datetime
 from pathlib import Path
 
@@ -33,6 +34,7 @@ from publishers.jekyll_publisher import JekyllPublisher
 
 # Utils
 from utils.dedup_tracker import DedupTracker
+from utils.publish_date import resolve_publish_date
 
 # 중복 방지 대상 소스 (최신순 정렬 소스들)
 DEDUP_SOURCES = ["toss", "musinsa", "aiweekly"]
@@ -110,15 +112,35 @@ def save_output(data: dict, output_dir: Path, filename: str):
     print(f"💾 저장됨: {output_path}")
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="AI Tech Digest (daily)")
+    parser.add_argument(
+        "--date", default=None,
+        help="발행 날짜 고정 (YYYY-MM-DD). 없으면 예약 슬롯(지연 보정) 기준",
+    )
+    parser.add_argument(
+        "--force", action="store_true",
+        help="같은 날짜 글이 이미 있어도 재발행",
+    )
+    return parser.parse_args()
+
+
 def main():
     """메인 실행 함수"""
+    args = parse_args()
     start_time = datetime.now()
-    today = start_time.strftime('%Y-%m-%d')
+
+    # 발행 날짜는 '실행 시각'이 아니라 '예정 슬롯' 기준 (예약 실행 지연 보정)
+    publish_date = resolve_publish_date(
+        event_name=os.environ.get("GITHUB_EVENT_NAME", ""),
+        override=args.date,
+    )
+    today = publish_date
 
     print("=" * 60)
     print("🚀 AI Tech Digest 시작")
-    print(f"📅 날짜: {today}")
-    print(f"⏰ 시작 시간: {start_time.strftime('%H:%M:%S')}")
+    print(f"📅 발행 날짜: {today} (실행 시각 {start_time.strftime('%Y-%m-%d %H:%M:%S')})")
+    print(f"🔁 재발행(force): {args.force}")
     print("=" * 60)
 
     # 출력 디렉토리 설정
@@ -156,11 +178,11 @@ def main():
         # 수집 결과 저장
         save_output(collected_data, output_dir, "collected_data.json")
 
-        # 수집된 데이터가 없으면 종료
+        # 수집된 데이터가 없으면 발행할 것이 없다 — 조용히 성공한 것처럼 끝내지 않는다.
         total_items = sum(len(items) for items in collected_data.values())
         if total_items == 0:
-            print("\n⚠️ 수집된 데이터가 없습니다. 종료합니다.")
-            return
+            print("\n❌ 수집된 데이터가 없습니다. 발행할 글이 없으므로 실패로 종료합니다.")
+            sys.exit(1)
 
         # 3. 온톨로지 분류
         print("\n" + "=" * 60)
@@ -209,13 +231,15 @@ def main():
                 branch=jekyll_config.get("branch", "gh-pages"),
             )
             try:
-                seen_titles = jekyll.fetch_recent_daily_titles(days=14)
+                seen_titles = jekyll.fetch_recent_daily_titles(days=14, base_date=today)
                 if seen_titles:
                     print(f"   📜 최근 14일 대표 {len(seen_titles)}개 로드 — 중복 페널티 활성")
             except Exception as e:
                 print(f"   ⚠️ 최근 대표 로드 실패 ({e}) — 페널티 미적용 진행")
 
-        summary = summarizer.summarize(classified_data, seen_titles=seen_titles)
+        summary = summarizer.summarize(
+            classified_data, seen_titles=seen_titles, date=today
+        )
         summary["top_keywords"] = top_keywords
 
         # 요약 결과 저장
@@ -227,12 +251,13 @@ def main():
         print("=" * 60)
 
         if jekyll:
-            if jekyll.publish(summary):
-                print("   ✓ Jekyll 포스팅 성공")
-            else:
-                print("   ⚠️ Jekyll 포스팅 실패")
+            if not jekyll.publish(summary, force=args.force):
+                print("   ❌ Jekyll 포스팅 실패")
+                sys.exit(1)
+            print("   ✓ Jekyll 포스팅 처리 완료")
         else:
             print("   ⏭️ 스킵 (GitHub 토큰 없음)")
+            sys.exit(1)
 
         # 완료
         end_time = datetime.now()

@@ -18,16 +18,22 @@ class JekyllPublisher:
         self.branch = branch
         self.api_base = f"https://api.github.com/repos/{repo}/contents"
 
-    def fetch_recent_daily_titles(self, days: int = 14) -> Set[str]:
+    def fetch_recent_daily_titles(self, days: int = 14, base_date: str = None) -> Set[str]:
         """최근 N일치 게시된 representative title 모음 (오늘 제외).
 
         scoring.select_representative 의 seen_titles 인자로 그대로 넘기면
         과거 며칠 대표였던 항목이 또 1순위로 뽑히는 것을 방지한다.
         네트워크/파싱 실패는 무시하고 부분 결과라도 반환 — 페널티 일부 적용이
         '전혀 미적용' 보다 낫다. raw.githubusercontent.com 은 공개 repo 면 토큰 불필요.
+
+        base_date 는 발행 날짜(YYYY-MM-DD). 주지 않으면 지금 KST 날짜 기준.
         """
         seen: Set[str] = set()
-        today = datetime.now().date()
+        try:
+            today = (datetime.strptime(base_date, "%Y-%m-%d").date()
+                     if base_date else datetime.now().date())
+        except ValueError:
+            today = datetime.now().date()
         base = f"https://raw.githubusercontent.com/{self.repo}/{self.branch}/_posts"
         for i in range(1, max(1, days) + 1):
             d = today - timedelta(days=i)
@@ -61,11 +67,49 @@ class JekyllPublisher:
             return value
         return ""
 
-    def publish(self, summary: Dict[str, Any]) -> bool:
-        """Jekyll 포스트 발행 — daily_image self-host 후 글 commit"""
+    def _post_path(self, date: str) -> str:
+        return f"_posts/{date}-ai-tech-digest.md"
+
+    def file_exists(self, path: str) -> bool:
+        """발행 브랜치에 해당 파일이 이미 있는지.
+
+        확인 실패(네트워크/권한)는 '없음'으로 처리해 발행을 막지 않는다 —
+        이 경우에만 기존 동작(같은 날짜 덮어쓰기)이 남을 수 있다.
+        """
+        url = f"{self.api_base}/{path}"
+        headers = {
+            "Authorization": f"token {self.gh_token}",
+            "Accept": "application/vnd.github.v3+json",
+        }
+        try:
+            response = requests.get(url, headers=headers,
+                                    params={"ref": self.branch}, timeout=15)
+            if response.status_code == 200:
+                return True
+            if response.status_code != 404:
+                print(f"  ⚠️ 기존 글 확인 실패 ({response.status_code}) — 발행 계속")
+            return False
+        except Exception as e:
+            print(f"  ⚠️ 기존 글 확인 예외 ({e}) — 발행 계속")
+            return False
+
+    def publish(self, summary: Dict[str, Any], force: bool = False) -> bool:
+        """Jekyll 포스트 발행 — daily_image self-host 후 글 commit.
+
+        같은 날짜 글이 이미 있으면 건너뛴다(force=True 면 덮어쓴다).
+        예약 실행이 같은 슬롯에 두 번 돌거나 하루 넘게 지연됐을 때 앞선 글을
+        덮어쓰지 않기 위한 가드.
+        """
         if not self.gh_token:
             print("⚠️ GitHub 토큰 없음")
             return False
+
+        date = summary.get("date") or datetime.now().strftime("%Y-%m-%d")
+        filename = self._post_path(date)
+
+        if not force and self.file_exists(filename):
+            print(f"⏭️ 같은 날짜 글이 이미 있습니다 — 건너뜀: {filename}")
+            return True
 
         # 외부 daily_image 다운로드 → assets/og/ 에 commit + summary 의 URL 교체
         # Why: opengraph.githubassets.com 등 외부 호스트가 429 / 다운되면 사이트 이미지가
@@ -74,8 +118,6 @@ class JekyllPublisher:
 
         # 포스트 내용 생성 (image_url 이 이미 로컬 경로로 교체된 상태)
         content = self._build_post(summary)
-        date = summary.get("date", datetime.now().strftime("%Y-%m-%d"))
-        filename = f"_posts/{date}-ai-tech-digest.md"
 
         # GitHub API로 파일 생성/업데이트
         return self._create_or_update_file(filename, content)
